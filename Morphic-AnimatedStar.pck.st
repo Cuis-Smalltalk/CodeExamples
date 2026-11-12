@@ -1,13 +1,13 @@
-'From Cuis7.9 [latest update: #8306] on 12 November 2026 at 8:26:50 am'!
+'From Cuis7.9 [latest update: #8340] on 12 November 2026 at 8:44:58 am'!
 'Description Subclass of Sample01Star with color and step-based animation.'!
-!provides: 'Morphic-AnimatedStar' '1.1.0'!
+!provides: 'Morphic-AnimatedStar' '1.2.0'!
 !requires: 'Cuis-Base' '7.3.7256' '7.*.*'!
 SystemOrganization addCategory: #'Morphic-AnimatedStar'!
 
 
 !classDefinition: #AnimatedStar category: #'Morphic-AnimatedStar'!
 Sample01Star subclass: #AnimatedStar
-	instanceVariableNames: 'color bounceCount isTerminating myDelta'
+	instanceVariableNames: 'color bounceCount isTerminating myDelta pulse'
 	classVariableNames: ''
 	poolDictionaries: ''
 	category: 'Morphic-AnimatedStar'!
@@ -16,7 +16,7 @@ AnimatedStar class
 	instanceVariableNames: ''!
 
 
-!AnimatedStar commentStamp: '<historical>' prior: 0!
+!AnimatedStar commentStamp: '<historical>'!
 I make colored 5 point stars which bounce off walls to change color.
 
 After maxCount bounces, my bubble pops (circular morph + self delete),
@@ -25,13 +25,14 @@ Usage:
    AnimatedStar new openInWorld startStepping.
 !
 
-!AnimatedStar methodsFor: 'initialization' stamp: 'KenD 31/May/2025, 8:40:41 pm (UTC)'!
+!AnimatedStar methodsFor: 'initialization' stamp: 'KenD 12/Nov/2026, 4:41:52 pm (UTC)'!
 initialize
 
 	super initialize.
 	color := Color random.
 	myDelta := 20@30. "point for vector"
 	bounceCount := 0.
+	pulse := 7 atRandom.
 	isTerminating := false.
 	! !
 
@@ -114,11 +115,13 @@ drawStarOn: aCanvas
 				lineTo: `(Point rho: 100 theta: 90 degreesToRadians)`.
 		].! !
 
-!AnimatedStar methodsFor: 'updating' stamp: 'KenD 12/Nov/2026, 4:25:52 pm (UTC)'!
+!AnimatedStar methodsFor: 'updating' stamp: 'KenD 12/Nov/2026, 4:43:11 pm (UTC)'!
 animateAStep
 	"Continue to move in direction or bounce off edge of containing owner"
 	| ownerExtent hitWall otherDelta | 
 	hitWall := false.
+	pulse := (pulse + 1) \\ 2.
+	(pulse isZero) ifTrue: [ self rotateBy: 12 ].
 	self morphPosition: self morphPosition + myDelta.
 	ownerExtent := self owner morphExtent.
 	(self morphPosition x <= self radius) "Hit left wall"
