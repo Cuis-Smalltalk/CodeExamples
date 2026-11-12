@@ -1,7 +1,7 @@
-'From Cuis7.5 [latest update: #7683] on 3 November 2025 at 5:20:01 pm'!
+'From Cuis7.9 [latest update: #8306] on 12 November 2026 at 8:26:50 am'!
 'Description Subclass of Sample01Star with color and step-based animation.'!
-!provides: 'Morphic-AnimatedStar' 1.0.3!
-!requires: 'Cuis-Base' '7.9.8257' '7.*.*'!
+!provides: 'Morphic-AnimatedStar' '1.1.0'!
+!requires: 'Cuis-Base' '7.3.7256' '7.*.*'!
 SystemOrganization addCategory: #'Morphic-AnimatedStar'!
 
 
@@ -25,7 +25,7 @@ Usage:
    AnimatedStar new openInWorld startStepping.
 !
 
-!AnimatedStar methodsFor: 'initialization' stamp: 'KenD 5/31/2025 12:40:41'!
+!AnimatedStar methodsFor: 'initialization' stamp: 'KenD 31/May/2025, 8:40:41 pm (UTC)'!
 initialize
 
 	super initialize.
@@ -35,22 +35,22 @@ initialize
 	isTerminating := false.
 	! !
 
-!AnimatedStar methodsFor: 'accessing' stamp: 'KenD 5/31/2025 13:19:29'!
+!AnimatedStar methodsFor: 'accessing' stamp: 'KenD 31/May/2025, 9:19:29 pm (UTC)'!
 color: aColor
 
 	color := aColor! !
 
-!AnimatedStar methodsFor: 'accessing' stamp: 'KenD 5/31/2025 12:49:26'!
+!AnimatedStar methodsFor: 'accessing' stamp: 'KenD 31/May/2025, 8:49:26 pm (UTC)'!
 maxBounce
 
 	^ 10  "bounce off wall N times"! !
 
-!AnimatedStar methodsFor: 'accessing' stamp: 'KenD 5/31/2025 13:11:33'!
+!AnimatedStar methodsFor: 'accessing' stamp: 'KenD 31/May/2025, 9:11:33 pm (UTC)'!
 myDelta: aPoint
 
 	myDelta := aPoint ! !
 
-!AnimatedStar methodsFor: 'accessing' stamp: 'KenD 5/31/2025 13:22:09'!
+!AnimatedStar methodsFor: 'accessing' stamp: 'KenD 31/May/2025, 9:22:09 pm (UTC)'!
 numLiveInstances
 
 	"Answer number of live instances of me.
@@ -62,7 +62,7 @@ numLiveInstances
 
 ! !
 
-!AnimatedStar methodsFor: 'accessing' stamp: 'KenD 5/29/2025 12:34:56'!
+!AnimatedStar methodsFor: 'accessing' stamp: 'KenD 29/May/2025, 8:34:56 pm (UTC)'!
 radius
 
 	"Since a PlacedMorph has no extent, selecting
@@ -73,17 +73,17 @@ radius
 
 	^100! !
 
-!AnimatedStar methodsFor: 'accessing' stamp: 'KenD 5/29/2025 11:56:17'!
+!AnimatedStar methodsFor: 'accessing' stamp: 'KenD 29/May/2025, 7:56:17 pm (UTC)'!
 stepTime
 
 	^ 60 "millisecondsToNextStep"! !
 
-!AnimatedStar methodsFor: 'accessing' stamp: 'KenD 5/29/2025 11:50:17'!
+!AnimatedStar methodsFor: 'accessing' stamp: 'KenD 29/May/2025, 7:50:17 pm (UTC)'!
 strokeWidth
 
 	^ 12! !
 
-!AnimatedStar methodsFor: 'drawing' stamp: 'KenD 5/31/2025 12:43:47'!
+!AnimatedStar methodsFor: 'drawing' stamp: 'KenD 31/May/2025, 8:43:47 pm (UTC)'!
 drawCircle: aCanvas
  
 	aCanvas 
@@ -93,14 +93,14 @@ drawCircle: aCanvas
 			aCanvas circleCenter: 0@0 radius: self radius
 	]! !
 
-!AnimatedStar methodsFor: 'drawing' stamp: 'KenD 5/31/2025 12:44:58'!
+!AnimatedStar methodsFor: 'drawing' stamp: 'KenD 31/May/2025, 8:44:58 pm (UTC)'!
 drawOn: aCanvas
 
 	isTerminating 
 		ifTrue:  [ self drawCircle: aCanvas ]
 	 	ifFalse: [ self drawStarOn:   aCanvas ]! !
 
-!AnimatedStar methodsFor: 'drawing' stamp: 'KenD 5/31/2025 12:42:40'!
+!AnimatedStar methodsFor: 'drawing' stamp: 'KenD 31/May/2025, 8:42:40 pm (UTC)'!
 drawStarOn: aCanvas
 	"A 5 point star -- with local color"
 
@@ -114,7 +114,7 @@ drawStarOn: aCanvas
 				lineTo: `(Point rho: 100 theta: 90 degreesToRadians)`.
 		].! !
 
-!AnimatedStar methodsFor: 'updating' stamp: 'KenD 5/31/2025 13:20:29'!
+!AnimatedStar methodsFor: 'updating' stamp: 'KenD 12/Nov/2026, 4:25:52 pm (UTC)'!
 animateAStep
 	"Continue to move in direction or bounce off edge of containing owner"
 	| ownerExtent hitWall otherDelta | 
@@ -154,6 +154,7 @@ animateAStep
 
 	hitWall ifTrue: [ 
 		color := Color random.
+		self rotateBy: 30 atRandom.
 		bounceCount := 1 + bounceCount . "How many times I hit a wall"
 		"clone self with different direction"	
 		(self numLiveInstances < 10)	"Don't spawn exponentially"
@@ -169,7 +170,19 @@ animateAStep
 
 ! !
 
-!AnimatedStar methodsFor: 'updating' stamp: 'KenD 5/31/2025 12:47:54'!
+!AnimatedStar methodsFor: 'updating' stamp: 'KenD 31/May/2025, 8:58:23 pm (UTC)'!
+startStepping
+
+	| myWorld |
+	myWorld := self runningWorld.
+	myWorld ifNotNil: [
+		myWorld startStepping: self 
+		   		 at: Time localMillisecondClock 
+		  		 selector: #step 
+		  		 stepTime: self stepTime.
+	]! !
+
+!AnimatedStar methodsFor: 'updating' stamp: 'KenD 31/May/2025, 8:47:54 pm (UTC)'!
 step
 
 	"If lifetime over, stop stepping and delete self, else animate a step"
@@ -177,7 +190,7 @@ step
 		ifTrue:  [ self animateAStep ]
 	 	ifFalse: [ self terminate ]! !
 
-!AnimatedStar methodsFor: 'updating' stamp: 'KenD 5/31/2025 12:50:53'!
+!AnimatedStar methodsFor: 'updating' stamp: 'KenD 31/May/2025, 8:50:53 pm (UTC)'!
 terminate
 
 	isTerminating := true. "Visual 'bang'"
@@ -185,7 +198,7 @@ terminate
 	[(Delay forMilliseconds: 300) wait.
 	  self delete] fork.! !
 
-!AnimatedStar methodsFor: 'menus' stamp: 'KenD 5/31/2025 12:28:59'!
+!AnimatedStar methodsFor: 'menus' stamp: 'KenD 31/May/2025, 8:28:59 pm (UTC)'!
 addCustomMenuItems: aCustomMenu hand: aHandMorph
 	"Add morph-specific items to the given menu which was invoked by the given hand.  This method provides is invoked both from the halo-menu and from the control-menu regimes."
 
