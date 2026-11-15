@@ -1,0 +1,103 @@
+
+
+----SNAPSHOT----(27 October 2026 11:24:26) Test.image priorSource: 1463143!
+
+Feature require: 'IChing'.!
+
+Feature require: 'IChing'.!
+
+Feature require: 'IChing'.!
+
+Feature require: 'IChing'.!
+
+----End fileIn of /Users/kend/Cuis-Smalltalk/Cuis-Smalltalk-Dev/Packages/Features/Compression.pck.st----!
+
+----End fileIn of /Users/kend/Cuis-Smalltalk/Cuis-Smalltalk-Dev/Packages/Features/Graphics-Files-Additional.pck.st----!
+
+----End fileIn of /Users/kend/Cuis-Smalltalk/Cuis-Smalltalk-UI/lib/UI-Core.pck.st----!
+
+----End fileIn of /Users/kend/Cuis-Smalltalk/Cuis-Smalltalk-UI/lib/UI-Widgets.pck.st----!
+
+----End fileIn of /Users/kend/Cuis-Smalltalk/Cuis-Smalltalk-UI/lib/UI-Click-Select.pck.st----!
+
+----End fileIn of /Users/kend/Cuis-Smalltalk/Cuis-Smalltalk-UI/lib/UI-Entry.pck.st----!
+
+----End fileIn of /Users/kend/Cuis-Smalltalk/Cuis-Smalltalk-UI/lib/UI-Panel.pck.st----!
+
+CodePackage subclass: #IChingPackage
+	instanceVariableNames: ''
+	classVariableNames: ''
+	poolDictionaries: ''
+	category: 'IChing'!
+
+!classDefinition: #IChingPackage category: #IChing stamp: 'KenD 27/Oct/2026, 6:34:31 pm (UTC)'!
+CodePackage subclass: #IChingPackage
+	instanceVariableNames: ''
+	classVariableNames: ''
+	poolDictionaries: ''
+	category: 'IChing'!
+!IChingPackage commentStamp: '<historical>'!
+See self class >> prePackageInstall!
+
+IChingPackage class
+	instanceVariableNames: ''!
+
+!classDefinition: 'IChingPackage class' category: #IChing stamp: 'KenD 27/Oct/2026, 6:34:31 pm (UTC)'!
+IChingPackage class
+	instanceVariableNames: ''!
+
+----End fileIn of /Users/kend/Cuis-Smalltalk/Cuis-Smalltalk-IChing/IChing.pck.st----!
+
+Feature require: 'StyledxText-IChing'.!
+
+Feature require: 'StyledText-IChing'.!
+
+Feature require: 'StyledText-IChing'.!
+
+Feature require: 'StyledText-IChing'.!
+
+self class.!
+
+ SemanticVersion .!
+
+Feature require: 'StyledText-IChing'.!
+
+Feature require: 'StyledText-IChing'.!
+
+Feature require: 'IChing'.!
+
+Feature require: 'StyledText-IChing'.!
+
+----End fileIn of /Users/kend/Cuis-Smalltalk/StyledTextEditor/RTFExporting.pck.st----!
+
+----End fileIn of /Users/kend/Cuis-Smalltalk/Cuis-Smalltalk-Dev/Packages/System/WeakDictionaries.pck.st----!
+
+----End fileIn of /Users/kend/Cuis-Smalltalk/Cuis-Smalltalk-Dev/Packages/System/Alien-Core.pck.st----!
+
+----End fileIn of /Users/kend/Cuis-Smalltalk/Cuis-Smalltalk-Dev/Packages/System/FFI.pck.st----!
+
+----End fileIn of /Users/kend/Cuis-Smalltalk/Cuis-Smalltalk-Dev/Packages/System/ExtendedClipboard.pck.st----!
+
+----End fileIn of /Users/kend/Cuis-Smalltalk/StyledTextEditor/RTFImporting.pck.st----!
+
+----End fileIn of /Users/kend/Cuis-Smalltalk/StyledTextEditor/RTFTests.pck.st----!
+
+----End fileIn of /Users/kend/Cuis-Smalltalk/StyledTextEditor/StyledText.pck.st----!
+
+Feature require: 'StyledText-IChing'.!
+
+self isAlreadySatisfied!
+
+self isAlreadySatisfied!
+
+CodePackage installedPackages!
+
+self at: 10.!
+
+Feature require: 'StyledText-IChing'.!
+
+----End fileIn of /Users/kend/Cuis-Smalltalk/StyledTextEditor/StyledText.pck.st----!
+
+----End fileIn of /Users/kend/Cuis-Smalltalk/Cuis-Smalltalk-IChing/StyledText-IChing.pck.st----!
+
+IChingText openStyledTextIChing .!
